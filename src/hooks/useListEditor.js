@@ -56,6 +56,12 @@ export function useListEditor() {
         } else {
             closeItemModal();
         }
+
+        if (then === 'previous') {
+            requestEditItem(index - 1);
+        } else {
+            closeItemModal();
+        }
     }
 
     /** the copy is made here, once, so every redo puts back the same copy */
