@@ -134,9 +134,9 @@ export default function ItemModal() {
                         onChange={(event) => setField('priority', event.target.value)}
                         className={CONTROL}
 
-                        <option value = "Low">Low</option>
+                        <option value = "High">High</option>
                         <option value = 'Medium'>Medium</option>
-                        <option value = "High" >High</option>
+                        <option value = "Low" >Low</option>
                     </select>
 
                 </div>
