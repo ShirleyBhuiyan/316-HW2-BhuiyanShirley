@@ -6,7 +6,7 @@
 
 import IconButton, { DELETE_GLYPH, DUPLICATE_GLYPH } from './IconButton.jsx';
 import {DateUtil} from "../common/DateUtil.js"; 
-export default function ItemCard({ item, index, onOpen, onDelete, }) {
+export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, onDragStart, onDragEnd }) {
    /** a item is reachable by keyboard, so it has to be operable by keyboard */
     function handleKeyDown(event) {
         if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -27,6 +27,8 @@ export default function ItemCard({ item, index, onOpen, onDelete, }) {
                 tabIndex={0}
                 aria-label={`Edit the item named ${item.description}`} // Item card has to carry the following: an accessible name (an aria-label) of Edit the item followed by its description
                 onClick={onOpen}
+                onDragStart = {onDragStart}
+                onDragEnd = {onDragEnd}
                 onKeyDown={handleKeyDown}>
     
                 <div className="flex min-w-0 flex-1 flex-col">

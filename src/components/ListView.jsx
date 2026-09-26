@@ -312,7 +312,9 @@ export default function ListView() {
                             index={index}
                             onOpen={() => requestEditItem(index)}
                             onDelete={() => requestDeleteItem(index)}
-                            onDuplicate={() => duplicateItem(index)} />
+                            onDuplicate={() => duplicateItem(index)} 
+                            onDragStart = {(event) => handleDragStart(index,event)} // handleDragStart runs once ItemCard calls onDragStart 
+                            onDragEnd={endDrag} />
                     ))}
                 </ol>
             </div>
