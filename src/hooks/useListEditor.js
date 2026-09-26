@@ -60,10 +60,11 @@ export function useListEditor() {
         }
     }
 
+     // creates delete transaction for undo/redo history for an item at specific index of list 
     function requestDeleteItem(index) { 
-
+        addTransaction(new DeleteItem_Transaction(operations, index, list.items[index]));
     }
-    
+
     /** the copy is made here, once, so every redo puts back the same copy */
     function duplicateItem(index) {
         addTransaction(new DuplicateItem_Transaction(operations, index, cloneItem(list.items[index])));
@@ -89,6 +90,7 @@ export function useListEditor() {
         redo,
         closeList,
         requestEditItem,
+        requestDeleteItem, // so ListView can call it 
         commitItemModal,
         duplicateItem,
         moveItem,
