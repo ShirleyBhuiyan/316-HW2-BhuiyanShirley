@@ -30,7 +30,7 @@ import { useLists } from '../context/ListsContext.jsx';
 import ItemCard from "./ItemCard.jsx"; 
 
 export default function ListView() {
-    const { list, canUndo, canRedo, undo, redo, closeList, moveItem, renameList } = useListEditor();
+    const { list, canUndo, canRedo, undo, redo, closeList, moveItem, renameList, requestEditItem, duplicateItem, requestDeleteItem} = useListEditor();
 
     const { listNeedingNameFocus, clearNameFocusRequest } = useLists();
 
