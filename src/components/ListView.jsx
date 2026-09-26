@@ -312,7 +312,7 @@ export default function ListView() {
                             index={index}
                             onOpen={() => requestEditItem(index)}
                             onDelete={() => requestDeleteItem(index)}
-                            onDuplicate={() => requestDuplicateItem(index)} />
+                            onDuplicate={() => duplicateItem(index)} />
                     ))}
                 </ol>
             </div>
