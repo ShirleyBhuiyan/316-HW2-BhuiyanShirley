@@ -310,7 +310,7 @@ export default function ListView() {
                     {list.items.map((item, index) => (
                         <ItemCard
                             key={item.id}
-                            list={item}
+                            item={item}
                             index={index}
                             onOpen={() => requestEditItem(index)}
                             onDelete={() => requestDeleteItem(index)}
