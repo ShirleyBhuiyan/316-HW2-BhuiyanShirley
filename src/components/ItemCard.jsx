@@ -4,7 +4,8 @@
  * Creates component that draws one item from a list
  */ 
 
-import IconButton, { DELETE_GLYPH } from './IconButton.jsx';
+import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transaction.js';
+import IconButton, { DELETE_GLYPH, DUPLICATE_GLYPH } from './IconButton.jsx';
 
 xport default function ItemCard({ item, index, onOpen, onDelete, }) {
    /** a item is reachable by keyboard, so it has to be operable by keyboard */
@@ -22,7 +23,7 @@ xport default function ItemCard({ item, index, onOpen, onDelete, }) {
                            duration-150 first:mt-0 hover:-translate-y-px hover:shadow-card-hover
                            focus-visible:outline-[0.1875rem] focus-visible:outline-offset-2
                            focus-visible:outline-sbu-red"
-                data-index={index}
+                data-index={index} // holds item's position in list, which the drag and drop code in ListView must read 
                 role="button"
                 tabIndex={0}
                 aria-label={`Edit the item named ${item.description}`} // Item card has to carry the following: an accessible name (an aria-label) of Edit the item followed by its description
@@ -30,21 +31,36 @@ xport default function ItemCard({ item, index, onOpen, onDelete, }) {
                 onKeyDown={handleKeyDown}>
     
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="list-card-title truncate text-[1.125rem] font-bold">
-                        {list.name}
+                    <span className="item-card-description truncate text-[1 rem] font-bold">
+                        {item.description}
                     </span>
-                    <span className="list-card-subtitle text-[0.8125rem] text-grey-500">
-                        {subtitle}
+                    <span className="item-card-priority">
+                        {item.priority}
+                    </span>
+                    <span className="item-card-completed">
+                        {item.completed ? '✔' : ""}
+                    </span>
+                    <span className="item-card-targetDate">
+                        {DateUtil.format(item.targetDate)}
+                    </span>
+                     <span className="item-card-dateEntered">
+                        {DateUtil.format(item.dateEntered)}
                     </span>
                 </div>
     
                 <div className="flex gap-1">
                     <IconButton
-                        action="delete-list"
-                        label={`Delete the list named ${list.name}`}
+                        action="delete-item"
+                        label={`Delete the item ${item.description}`}
                         glyph={DELETE_GLYPH}
                         danger
                         onClick={onDelete} />
+                    <IconButton
+                        action="duplicate-item"
+                        label={`Duplicate the item ${item.description}`}
+                        glyph={DUPLICATE_GLYPH}
+                        danger
+                        onClick={duplicateItem(index)} />
                 </div>
             </li>
         );
