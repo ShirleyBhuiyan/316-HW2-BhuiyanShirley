@@ -283,8 +283,8 @@ export default function ListView() {
                    second and every fixed width column is drawn half a pace to
                    the right of the values underneath it.
                 */}
-                {list.items.length === 0 ? ( <p> This list is empty </p>) : (
-                
+                {list.items.length === 0 ? ( <p> This list is empty </p>) : (  
+                <>
                 <div className="item-column-headers item-grid gap-3 border-l-[0.3125rem]
                                 border-l-transparent pr-[1.375rem] pb-2 pl-[1rem]
                                 text-[0.6875rem] font-bold tracking-[0.09em] uppercase
@@ -318,7 +318,7 @@ export default function ListView() {
                             onDragStart = {(event) => handleDragStart(index,event)} // handleDragStart runs once ItemCard calls onDragStart 
                             onDragEnd={endDrag} />
                     ))}
-                </ol> )}
+                </ol> </> )}
             </div>
         </section>
     );
