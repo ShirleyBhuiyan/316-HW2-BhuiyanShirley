@@ -31,19 +31,19 @@ xport default function ItemCard({ item, index, onOpen, onDelete, }) {
                 onKeyDown={handleKeyDown}>
     
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="item-card-description truncate text-[1 rem] font-bold">
+                    <span className="item-description truncate text-[1 rem] font-bold">
                         {item.description}
                     </span>
-                    <span className="item-card-priority">
+                    <span className="item-priority">
                         {item.priority}
                     </span>
-                    <span className="item-card-completed">
+                    <span className="item-completed">
                         {item.completed ? '✔' : ""}
                     </span>
-                    <span className="item-card-targetDate">
+                    <span className="item-targetDate">
                         {DateUtil.format(item.targetDate)}
                     </span>
-                     <span className="item-card-dateEntered">
+                     <span className="item-dateEntered">
                         {DateUtil.format(item.dateEntered)}
                     </span>
                 </div>
