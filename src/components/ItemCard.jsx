@@ -14,20 +14,18 @@ xport default function ItemCard({ item, index, onOpen, onDelete, }) {
         onOpen();
     }
 
-
      return (
             <li
-                className="list-card group mt-2.5 flex cursor-pointer items-center gap-3
+                className="item-card group mt-2.5 flex cursor-pointer items-center gap-3
                            rounded-card border-l-[0.3125rem] border-l-sbu-red bg-sbu-white
                            px-[0.875rem] py-3.5 shadow-card transition-[box-shadow,transform]
                            duration-150 first:mt-0 hover:-translate-y-px hover:shadow-card-hover
                            focus-visible:outline-[0.1875rem] focus-visible:outline-offset-2
                            focus-visible:outline-sbu-red"
-                data-list-id={list.id}
                 data-index={index}
                 role="button"
                 tabIndex={0}
-                aria-label={`Open the list named ${list.name}`}
+                aria-label={`Edit the item named ${item.description}`} // Item card has to carry the following: an accessible name (an aria-label) of Edit the item followed by its description
                 onClick={onOpen}
                 onKeyDown={handleKeyDown}>
     
