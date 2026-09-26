@@ -202,7 +202,6 @@ export default function ListView() {
             onAccept: () => requestDeleteItem(index)
         });
     }
-
     return (
         <section className="flex min-h-0 flex-1 flex-col" aria-label="List editor">
             <div className="flex items-center gap-3 bg-sbu-red px-4 py-2.5 text-sbu-white shadow-bar">
@@ -333,6 +332,8 @@ export default function ListView() {
                             onDragEnd={endDrag} />
                     ))}
                 </ol> </> )}
+
+                <Fab id="add-item-button" label="Create a new item" onClick={handleCreateItem} />
             </div>
         </section>
     );
