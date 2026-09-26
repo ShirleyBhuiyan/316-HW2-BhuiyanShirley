@@ -28,10 +28,11 @@ import { useListEditor } from '../hooks/useListEditor.js';
 import { useUndoRedoShortcuts } from '../hooks/useUndoRedoShortcuts.js';
 import { useLists } from '../context/ListsContext.jsx';
 import ItemCard from "./ItemCard.jsx"; 
+import { useModals } from '../context/ModalContext.jsx';
 
 export default function ListView() {
     const { list, canUndo, canRedo, undo, redo, closeList, moveItem, renameList, requestEditItem, duplicateItem, requestDeleteItem} = useListEditor();
-
+    const { askConfirm } = useModals();
     const { listNeedingNameFocus, clearNameFocusRequest } = useLists();
 
     useUndoRedoShortcuts(undo, redo);
@@ -193,12 +194,12 @@ export default function ListView() {
      * Deleting an item in list is undoable — the transaction stack covers edits
      * made inside a list — guarded by the warning modal first 
      */
-    function handleDeleteItem(item) {
+    function handleDeleteItem(index) {
         askConfirm({
             title: 'Delete This Item?',
-            message: `The item "${item.description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
+            message: `The item "${list.items[index].description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
             acceptLabel: 'Delete Item',
-            onAccept: () => requestDeleteItem(item.index)
+            onAccept: () => requestDeleteItem(list.items[index])
         });
     }
 
