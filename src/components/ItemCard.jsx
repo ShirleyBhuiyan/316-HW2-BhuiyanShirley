@@ -51,17 +51,17 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
     
                 <div className="flex gap-1">
                     <IconButton
-                        action="delete-item"
-                        label={`Delete the item ${item.description}`}
-                        glyph={DELETE_GLYPH}
-                        danger
-                        onClick={onDelete} />
-                    <IconButton
                         action="duplicate-item"
                         label={`Duplicate the item ${item.description}`}
                         glyph={DUPLICATE_GLYPH}
                         danger
                         onClick={onDuplicate} />
+                    <IconButton
+                        action="delete-item"
+                        label={`Delete the item ${item.description}`}
+                        glyph={DELETE_GLYPH}
+                        danger
+                        onClick={onDelete} />
                 </div>
             </li>
         );
