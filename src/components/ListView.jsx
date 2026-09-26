@@ -305,14 +305,15 @@ export default function ListView() {
                     onDrop={handleDrop}
                     className="card-container card-scroll m-0 min-h-0 flex-1 list-none
                                overflow-x-hidden overflow-y-auto pt-0.5 pr-2 pb-22 pl-0.5">
-                    <li className={HARD_CODED_ROW}>
-                        <span className={HARD_CODED_DESCRIPTION}>Hard Coded Task 1 Description</span>
-                        <span className={HARD_CODED_DATE}>01/01/1970</span>
-                    </li>
-                    <li className={HARD_CODED_ROW}>
-                        <span className={HARD_CODED_DESCRIPTION}>Hard Coded Task 2 Description</span>
-                        <span className={HARD_CODED_DATE}>01/01/1970</span>
-                    </li>
+                    {list.items.map((item, index) => (
+                        <ItemCard
+                            key={item.id}
+                            list={item}
+                            index={index}
+                            onOpen={() => requestEditItem(index)}
+                            onDelete={() => requestDeleteItem(index)}
+                            onDuplicate={() => requestDuplicateItem(index)} />
+                    ))}
                 </ol>
             </div>
         </section>
