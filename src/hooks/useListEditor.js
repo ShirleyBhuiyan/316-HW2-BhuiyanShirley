@@ -71,6 +71,10 @@ export function useListEditor() {
         addTransaction(new DuplicateItem_Transaction(operations, index, cloneItem(list.items[index])));
     }
 
+    function requestAddItem(index) { 
+        addTransaction(new AddItem_Transaction(operations, index, ))
+    }
+
     function moveItem(fromIndex, toIndex) {
         if (fromIndex === toIndex) return;
         operations.moveItem(fromIndex, toIndex);
