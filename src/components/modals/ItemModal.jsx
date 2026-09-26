@@ -153,11 +153,12 @@ export default function ItemModal() {
                     </div>
 
                     <div className={FIELD}>
-                        <label className={FIELD_LABEL} htmlFor="item-targetDate-input">The date this item is meant to be finished by</label>
+                        <label className={FIELD_LABEL} htmlFor="item-targetDate-input">Target Date</label>
                         <input
                             id="item-targetDate-input"
                             type="date"
                             value={values.targetDate ?? ''}
+                            aria-label = "The date this item is meant to be finished by"
                             onChange={(event) => setField('targetDate', event.target.value)}
                             className={`${CONTROL} min-w-36`} />
                     </div>
