@@ -165,13 +165,13 @@ export default function ItemModal() {
                             className={`${CONTROL} min-w-36`} />
                     </div>
                     </div>
-                    <label className = "flex items-center gap-2 pb-2"> 
-                        <label className = {FIELD_LABEL}>Completed</label>
-                        <input 
+                    <label className = "flex items-center gap-2 pb-2">                         <input 
                         id = "item-completed-input" 
                         type = "checkbox"
                         checked={values.completed} 
                         onChange = {(event) => setField('completed', event.target.checked)} />
+                     <label className = {FIELD_LABEL}>Completed</label>
+
                     </label>
                 </div>
             </form>
