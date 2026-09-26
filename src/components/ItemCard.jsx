@@ -7,7 +7,7 @@
 import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transaction.js';
 import IconButton, { DELETE_GLYPH, DUPLICATE_GLYPH } from './IconButton.jsx';
 
-xport default function ItemCard({ item, index, onOpen, onDelete, }) {
+export default function ItemCard({ item, index, onOpen, onDelete, }) {
    /** a item is reachable by keyboard, so it has to be operable by keyboard */
     function handleKeyDown(event) {
         if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -64,5 +64,4 @@ xport default function ItemCard({ item, index, onOpen, onDelete, }) {
                 </div>
             </li>
         );
-}
-
+    }
