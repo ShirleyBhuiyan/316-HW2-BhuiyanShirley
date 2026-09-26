@@ -9,7 +9,7 @@
  */
 import { jsTPS_Transaction } from '../lib/jsTPS.js';
 
-export class DeleteeItem_Transaction extends jsTPS_Transaction {
+export class DeleteItem_Transaction extends jsTPS_Transaction {
     #operations;
     #index;
     #copy;

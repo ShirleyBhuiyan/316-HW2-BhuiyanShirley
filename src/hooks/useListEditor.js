@@ -12,7 +12,7 @@ import { cloneItem, itemValues, valuesAreEqual } from '../model/listItem.js';
 import { normalizeListName } from '../model/wolfieList.js';
 import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transaction.js';
 import { EditItem_Transaction } from '../transactions/EditItem_Transaction.js';
-import { DeleteItem_Transaction } from '.../transactions/DeleteItem_Transaction.js'; 
+import { DeleteItem_Transaction } from '../transactions/DeleteItem_Transaction.js'; 
 
 /** what the item modal is currently being used for */
 export const ItemModalModes = {
