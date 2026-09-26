@@ -151,6 +151,16 @@ export default function ItemModal() {
                             onChange={(event) => setField('dateEntered', event.target.value)}
                             className={`${CONTROL} min-w-36`} />
                     </div>
+
+                    <div className={FIELD}>
+                        <label className={FIELD_LABEL} htmlFor="item-targetDate-input">Target Date</label>
+                        <input
+                            id="item-targetDate-input"
+                            type="date"
+                            value={values.targetDate ?? ''}
+                            onChange={(event) => setField('targetDate', event.target.value)}
+                            className={`${CONTROL} min-w-36`} />
+                    </div>
                 </div>
             </form>
 
