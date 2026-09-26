@@ -48,7 +48,10 @@ export default function ItemModal() {
     // field in a single update
     const [values, setValues] = useState(() => ({
         description: itemModal.values.description ?? '',
-        dateEntered: itemModal.values.dateEntered ?? DateUtil.today()
+        dateEntered: itemModal.values.dateEntered ?? DateUtil.today(), 
+        completed: itemModal.values.completed ?? false, 
+        targetDate: itemModal.values.targetDate ?? null, 
+        priority: itemModal.values.priority ?? "Low" //defaults to low 
     }));
 
     function setField(field, value) {
