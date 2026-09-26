@@ -147,6 +147,12 @@ export default function ItemModal() {
                                  onClick={() => commit('next')}>
                         Next&nbsp;▶
                     </ModalButton>
+                    <ModalButton id="item-previous-button" variant="quiet"
+                                 disabled={!canGoPrev}
+                                 title="Save and move to the previous item"
+                                 onClick={() => commit('previous')}>
+                        Previous&nbsp;▶
+                    </ModalButton>
                 </div>
                 <div className="ml-auto flex gap-2">
                     <ModalButton id="item-cancel-button" variant="secondary"
