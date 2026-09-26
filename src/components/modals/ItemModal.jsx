@@ -153,7 +153,7 @@ export default function ItemModal() {
                     </div>
 
                     <div className={FIELD}>
-                        <label className={FIELD_LABEL} htmlFor="item-targetDate-input">Target Date</label>
+                        <label className={FIELD_LABEL} htmlFor="item-targetDate-input">The date this item is meant to be finished by</label>
                         <input
                             id="item-targetDate-input"
                             type="date"
