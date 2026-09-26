@@ -127,7 +127,7 @@ export default function ItemModal() {
                 </div>
                 <div className={FIELD_ROW}> 
 
-  <div className={FIELD}>
+                <div className={FIELD}>
                         <label className={FIELD_LABEL} htmlFor="item-date-entered-input">Date Entered</label>
                         <input
                             id="item-date-entered-input"
