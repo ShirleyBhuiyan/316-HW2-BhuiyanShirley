@@ -198,7 +198,7 @@ export default function ListView() {
             title: 'Delete This Item?',
             message: `The item "${item.description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
             acceptLabel: 'Delete Item',
-            onAccept: () => deleteItem(item.index)
+            onAccept: () => requestDeleteItem(item.index)
         });
     }
 
@@ -326,7 +326,7 @@ export default function ListView() {
                             item={item}
                             index={index}
                             onOpen={() => requestEditItem(index)}
-                            onDelete={() => requestDeleteItem(index)}
+                            onDelete={() => handleDeleteItem(index)}
                             onDuplicate={() => duplicateItem(index)} 
                             onDragStart = {(event) => handleDragStart(index,event)} // handleDragStart runs once ItemCard calls onDragStart 
                             onDragEnd={endDrag} />
