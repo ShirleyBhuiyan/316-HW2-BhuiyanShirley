@@ -17,7 +17,7 @@ export class DeleteItem_Transaction extends jsTPS_Transaction {
     /**
      * @param {Object} operations the list operations handed out by CurrentListContext
      * @param {number} index which item was duplicated
-     * @param {Object} copy the copy to insert, already made
+     * @param {Object} copy the deleted item to insert, already made
      */
     constructor(operations, index, copy) {
         super();
@@ -26,7 +26,7 @@ export class DeleteItem_Transaction extends jsTPS_Transaction {
         this.#copy = copy;
     }
 
-    //undoes deletion by putting the copied item into original position in list 
+    //undoes deletion by putting the deleted item into original position in list 
     undoTransaction() {
         this.#operations.addItem(this.#copy, this.#index);
     }

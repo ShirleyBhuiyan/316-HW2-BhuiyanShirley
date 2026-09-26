@@ -199,7 +199,7 @@ export default function ListView() {
             title: 'Delete This Item?',
             message: `The item "${list.items[index].description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
             acceptLabel: 'Delete Item',
-            onAccept: () => requestDeleteItem(list.items[index])
+            onAccept: () => requestDeleteItem(index)
         });
     }
 
