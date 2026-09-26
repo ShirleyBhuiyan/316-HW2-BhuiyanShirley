@@ -128,11 +128,11 @@ export default function ItemModal() {
 
                 <div className={FIELD}>
                     <label className={FIELD_LABEL} htmlFor="item-priority-input">Priority</label>
-                    <select>
+                    <select
                         id="item-priority-input"
                         value={values.priority}
                         onChange={(event) => setField('priority', event.target.value)}
-                        className={CONTROL}
+                        className={CONTROL}>
 
                         <option value = "High">High</option>
                         <option value = 'Medium'>Medium</option>
