@@ -33,6 +33,16 @@ export function useListEditor() {
         });
     }
 
+     function requestAddItem(index) { 
+        openItemModal({
+            mode: ItemModalModes.EDIT,
+            index,
+            itemCount: list.items.length,
+            values: itemValues(list.items[index])
+        });
+        addTransaction(new AddItem_Transaction(operations, index, ))
+    }
+
     /**
      * OK or Next in the item modal. Records the edit, or does nothing if
      * nothing changed.
@@ -69,10 +79,6 @@ export function useListEditor() {
     /** the copy is made here, once, so every redo puts back the same copy */
     function duplicateItem(index) {
         addTransaction(new DuplicateItem_Transaction(operations, index, cloneItem(list.items[index])));
-    }
-
-    function requestAddItem(index) { 
-        addTransaction(new AddItem_Transaction(operations, index, ))
     }
 
     function moveItem(fromIndex, toIndex) {
