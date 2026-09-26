@@ -4,8 +4,8 @@
  * Creates component that draws one item from a list
  */ 
 
-import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transaction.js';
 import IconButton, { DELETE_GLYPH, DUPLICATE_GLYPH } from './IconButton.jsx';
+import {DateUtil} from "../common/DateUtil.js"; 
 
 export default function ItemCard({ item, index, onOpen, onDelete, }) {
    /** a item is reachable by keyboard, so it has to be operable by keyboard */
