@@ -53,11 +53,7 @@ export function useListEditor() {
 
         if (then === 'next') {
             requestEditItem(index + 1);
-        } else {
-            closeItemModal();
-        }
-
-        if (then === 'previous') {
+        } else if (then === 'previous') {
             requestEditItem(index - 1);
         } else {
             closeItemModal();
