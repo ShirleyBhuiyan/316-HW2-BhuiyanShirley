@@ -141,17 +141,17 @@ export default function ItemModal() {
 
             <ModalFooter>
                 <div className="flex gap-2">
+                     <ModalButton id="item-previous-button" variant="quiet"
+                                 disabled={!canGoPrev}
+                                 title="Save and move to the previous item"
+                                 onClick={() => commit('previous')}>
+                        ◀&nbsp;Previous
+                    </ModalButton>
                     <ModalButton id="item-next-button" variant="quiet"
                                  disabled={!canGoNext}
                                  title="Save and move to the next item"
                                  onClick={() => commit('next')}>
                         Next&nbsp;▶
-                    </ModalButton>
-                    <ModalButton id="item-previous-button" variant="quiet"
-                                 disabled={!canGoPrev}
-                                 title="Save and move to the previous item"
-                                 onClick={() => commit('previous')}>
-                        Previous&nbsp;▶
                     </ModalButton>
                 </div>
                 <div className="ml-auto flex gap-2">
