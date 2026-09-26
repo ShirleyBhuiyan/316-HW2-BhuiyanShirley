@@ -9,7 +9,7 @@
  */
 import { jsTPS_Transaction } from '../lib/jsTPS.js';
 
-export class DuplicateItem_Transaction extends jsTPS_Transaction {
+export class DeleteeItem_Transaction extends jsTPS_Transaction {
     #operations;
     #index;
     #copy;
@@ -26,15 +26,17 @@ export class DuplicateItem_Transaction extends jsTPS_Transaction {
         this.#copy = copy;
     }
 
-    doTransaction() {
-        this.#operations.addItem(this.#copy, this.#index + 1);
+    //undoes deletion by putting the copied item into original position in list 
+    undoTransaction() {
+        this.#operations.addItem(this.#copy, this.#index);
     }
 
-    undoTransaction() {
-        this.#operations.removeItemAt(this.#index + 1);
+    // does the actual deletion when transaction is ran 
+    doTransaction() {
+        this.#operations.removeItemAt(this.#index);
     }
 
     toString() {
-        return `DuplicateItem_Transaction(index ${this.#index})`;
+        return `DeleteItem_Transaction(index ${this.#index})`;
     }
 }
