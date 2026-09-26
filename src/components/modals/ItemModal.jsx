@@ -143,16 +143,6 @@ export default function ItemModal() {
 
                 <div className={FIELD_ROW}>
                     <div className={FIELD}>
-                        <label className={FIELD_LABEL} htmlFor="item-date-entered-input">Date Entered</label>
-                        <input
-                            id="item-date-entered-input"
-                            type="date"
-                            value={values.dateEntered ?? ''}
-                            onChange={(event) => setField('dateEntered', event.target.value)}
-                            className={`${CONTROL} min-w-36`} />
-                    </div>
-
-                    <div className={FIELD}>
                         <label className={FIELD_LABEL} htmlFor="item-targetDate-input">Target Date</label>
                         <input
                             id="item-targetDate-input"
@@ -160,6 +150,25 @@ export default function ItemModal() {
                             value={values.targetDate ?? ''}
                             aria-label = "The date this item is meant to be finished by"
                             onChange={(event) => setField('targetDate', event.target.value)}
+                            className={`${CONTROL} min-w-36`} />
+                    </div>
+
+                    <label className = "flex items-center gap-2 pb-2"> 
+                        <span className = {FIELD_LABEL}>Completed</span>
+                        <input 
+                        id = "item-completed-input" 
+                        type = "checkbox"
+                        checked={values.completed} 
+                        onChange = {(event) => setField('completed', event.target.checked)} />
+                    </label>
+                    
+                    <div className={FIELD}>
+                        <label className={FIELD_LABEL} htmlFor="item-date-entered-input">Date Entered</label>
+                        <input
+                            id="item-date-entered-input"
+                            type="date"
+                            value={values.dateEntered ?? ''}
+                            onChange={(event) => setField('dateEntered', event.target.value)}
                             className={`${CONTROL} min-w-36`} />
                     </div>
                 </div>
