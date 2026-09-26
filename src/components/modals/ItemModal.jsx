@@ -126,6 +126,21 @@ export default function ItemModal() {
                         className={CONTROL} />
                 </div>
 
+                <div className={FIELD}>
+                    <label className={FIELD_LABEL} htmlFor="item-priority-input">Priority</label>
+                    <select>
+                        id="item-priority-input"
+                        value={values.priority}
+                        onChange={(event) => setField('priority', event.target.value)}
+                        className={CONTROL}
+
+                        <option value = "Low">Low</option>
+                        <option value = 'Medium'>Medium</option>
+                        <option value = "High" >High</option>
+                    </select>
+
+                </div>
+
                 <div className={FIELD_ROW}>
                     <div className={FIELD}>
                         <label className={FIELD_LABEL} htmlFor="item-date-entered-input">Date Entered</label>
