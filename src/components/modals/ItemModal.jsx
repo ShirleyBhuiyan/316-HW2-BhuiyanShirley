@@ -88,6 +88,9 @@ export default function ItemModal() {
 
     // Next is meaningless on the last item
     const canGoNext = itemModal.index < itemModal.itemCount - 1;
+   
+    // Previous is meaningless on the first item
+    const canGoPrev = itemModal.index > 0;
 
     return (
         <Modal
