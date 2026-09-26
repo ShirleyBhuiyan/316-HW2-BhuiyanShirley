@@ -125,7 +125,17 @@ export default function ItemModal() {
                         onChange={(event) => setField('description', event.target.value)}
                         className={CONTROL} />
                 </div>
+                <div className={FIELD_ROW}> 
 
+  <div className={FIELD}>
+                        <label className={FIELD_LABEL} htmlFor="item-date-entered-input">Date Entered</label>
+                        <input
+                            id="item-date-entered-input"
+                            type="date"
+                            value={values.dateEntered ?? ''}
+                            onChange={(event) => setField('dateEntered', event.target.value)}
+                            className={`${CONTROL} min-w-36`} />
+                    </div>
                 <div className={FIELD}>
                     <label className={FIELD_LABEL} htmlFor="item-priority-input">Priority</label>
                     <select
@@ -140,8 +150,10 @@ export default function ItemModal() {
                     </select>
 
                 </div>
+                </div>
 
-                <div className={FIELD_ROW}>
+                <div className={FIELD_ROW}> 
+                    <div className="flex items-end gap-4">
                     <div className={FIELD}>
                         <label className={FIELD_LABEL} htmlFor="item-targetDate-input">Target Date</label>
                         <input
@@ -152,25 +164,15 @@ export default function ItemModal() {
                             onChange={(event) => setField('targetDate', event.target.value)}
                             className={`${CONTROL} min-w-36`} />
                     </div>
-
+                    </div>
                     <label className = "flex items-center gap-2 pb-2"> 
-                        <span className = {FIELD_LABEL}>Completed</span>
+                        <label className = {FIELD_LABEL}>Completed</label>
                         <input 
                         id = "item-completed-input" 
                         type = "checkbox"
                         checked={values.completed} 
                         onChange = {(event) => setField('completed', event.target.checked)} />
                     </label>
-                    
-                    <div className={FIELD}>
-                        <label className={FIELD_LABEL} htmlFor="item-date-entered-input">Date Entered</label>
-                        <input
-                            id="item-date-entered-input"
-                            type="date"
-                            value={values.dateEntered ?? ''}
-                            onChange={(event) => setField('dateEntered', event.target.value)}
-                            className={`${CONTROL} min-w-36`} />
-                    </div>
                 </div>
             </form>
 
@@ -205,7 +207,7 @@ export default function ItemModal() {
 }
 
 const FIELD = 'flex min-w-0 flex-1 flex-col gap-[0.3125rem]';
-
+  
 const FIELD_LABEL =
     'text-xs font-bold tracking-[0.08em] uppercase text-grey-700';
 
