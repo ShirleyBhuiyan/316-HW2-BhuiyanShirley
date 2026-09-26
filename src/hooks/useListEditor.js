@@ -16,7 +16,8 @@ import { DeleteItem_Transaction } from '../transactions/DeleteItem_Transaction.j
 import { AddItem_Transaction} from '../transactions/AddItem_Transaction.js'; 
 /** what the item modal is currently being used for */
 export const ItemModalModes = {
-    EDIT: 'edit'
+    EDIT: 'edit',
+    CREATE: "create"
 };
 
 export function useListEditor() {
