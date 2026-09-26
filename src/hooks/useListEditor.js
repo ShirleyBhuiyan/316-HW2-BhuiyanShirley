@@ -60,6 +60,10 @@ export function useListEditor() {
         }
     }
 
+    function requestDeleteItem(index) { 
+
+    }
+    
     /** the copy is made here, once, so every redo puts back the same copy */
     function duplicateItem(index) {
         addTransaction(new DuplicateItem_Transaction(operations, index, cloneItem(list.items[index])));

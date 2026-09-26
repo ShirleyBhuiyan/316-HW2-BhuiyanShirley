@@ -189,6 +189,19 @@ export default function ListView() {
         setDropIndicator({ index: -1, edge: null });
     }
 
+     /**
+     * Deleting an item in list is undoable — the transaction stack covers edits
+     * made inside a list — guarded by the warning modal first 
+     */
+    function handleDeleteItem(item) {
+        askConfirm({
+            title: 'Delete This Item?',
+            message: `The item "${item.description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
+            acceptLabel: 'Delete Item',
+            onAccept: () => deleteItem(item.index)
+        });
+    }
+
     return (
         <section className="flex min-h-0 flex-1 flex-col" aria-label="List editor">
             <div className="flex items-center gap-3 bg-sbu-red px-4 py-2.5 text-sbu-white shadow-bar">
