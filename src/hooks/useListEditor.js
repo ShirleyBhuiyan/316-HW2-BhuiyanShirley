@@ -14,6 +14,8 @@ import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transac
 import { EditItem_Transaction } from '../transactions/EditItem_Transaction.js';
 import { DeleteItem_Transaction } from '../transactions/DeleteItem_Transaction.js'; 
 import { AddItem_Transaction} from '../transactions/AddItem_Transaction.js'; 
+import { MoveItem_Transaction} from '../transactions/MoveItem_Transaction.js'; 
+import { RenameList_Transaction} from '../transactions/RenameList_Transaction.js'; 
 
 /** what the item modal is currently being used for */
 export const ItemModalModes = {
@@ -96,12 +98,17 @@ export function useListEditor() {
     function moveItem(fromIndex, toIndex) {
         if (fromIndex === toIndex) return;
         operations.moveItem(fromIndex, toIndex);
+
+        addTransaction(new MoveItem_Transaction(operations, fromIndex, toIndex)); // add onto transac stack
     }
 
     function renameList(requestedName) {
         const newName = normalizeListName(requestedName);
         if (newName === list.name) return;
         operations.setName(newName);
+
+        addTransaction(new RenameList_Transaction(operations, requestedName)); 
+
     }
 
     return {
