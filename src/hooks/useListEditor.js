@@ -34,6 +34,7 @@ export function useListEditor() {
         });
     }
 
+    // this just opens modal for creating an item 
      function requestAddItem(index) { 
         openItemModal({
             mode: ItemModalModes.CREATE,
@@ -62,8 +63,8 @@ export function useListEditor() {
             addTransaction(new EditItem_Transaction(operations, index, oldValues, values));
         }
 
-        if (mode === ItemModalModes.CREATE) {
-            let newItem = createListItem(values); // new item after user presses add 
+        if (mode === ItemModalModes.CREATE) { // check if user is adding a new item 
+            let newItem = createListItem(values); // creates new item the user wants 
             addTransaction(new EditItem_Transaction(operations, list.items.length, newItem));
         }
 
