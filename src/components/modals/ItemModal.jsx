@@ -107,9 +107,9 @@ export default function ItemModal() {
             // the description is the field the user actually came here to type
             // in, so that is where focus belongs, not on whatever control happens
             // to come first
-            initialFocusRef={descriptionRef}> 
+            initialFocusRef={descriptionRef}>
             
-            // checks if modal is in create mode, if it is then it displays new item, otherwise it displays what item the user is currently on 
+            {/* checks if modal is in create mode, if it is then it displays new item, otherwise it displays what item the user is currently on */}
             <ModalHeading id="item-modal-heading">
                 {ItemModalModes.CREATE === itemModal.mode ? 'New Item' : `Item ${itemModal.index + 1} of ${itemModal.itemCount}` } 
             </ModalHeading>
