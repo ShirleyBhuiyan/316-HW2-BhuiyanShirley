@@ -14,6 +14,7 @@ import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transac
 import { EditItem_Transaction } from '../transactions/EditItem_Transaction.js';
 import { DeleteItem_Transaction } from '../transactions/DeleteItem_Transaction.js'; 
 import { AddItem_Transaction} from '../transactions/AddItem_Transaction.js'; 
+
 /** what the item modal is currently being used for */
 export const ItemModalModes = {
     EDIT: 'edit',
