@@ -29,9 +29,10 @@ import { useUndoRedoShortcuts } from '../hooks/useUndoRedoShortcuts.js';
 import { useLists } from '../context/ListsContext.jsx';
 import ItemCard from "./ItemCard.jsx"; 
 import { useModals } from '../context/ModalContext.jsx';
+import Fab from './Fab.jsx';
 
 export default function ListView() {
-    const { list, canUndo, canRedo, undo, redo, closeList, moveItem, renameList, requestEditItem, duplicateItem, requestDeleteItem} = useListEditor();
+    const { list, canUndo, canRedo, undo, redo, closeList, moveItem, renameList, requestEditItem, duplicateItem, requestDeleteItem, requestAddItem} = useListEditor();
     const { askConfirm } = useModals();
     const { listNeedingNameFocus, clearNameFocusRequest } = useLists();
 
@@ -333,7 +334,7 @@ export default function ListView() {
                     ))}
                 </ol> </> )}
 
-                <Fab id="add-item-button" label="Create a new item" onClick={handleCreateItem} />
+                <Fab id="add-item-button" label="Add a new item" onClick={ () => requestAddItem()} />
             </div>
         </section>
     );

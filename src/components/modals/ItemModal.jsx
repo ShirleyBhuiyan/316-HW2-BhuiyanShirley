@@ -88,7 +88,7 @@ export default function ItemModal() {
 
     let canGoNext; 
     let canGoPrev; 
-    
+
     if (itemModal.mode !== ItemModalModes.CREATE){ 
         // Next is meaningless on the last item
         canGoNext = itemModal.index < itemModal.itemCount - 1;
@@ -171,12 +171,13 @@ export default function ItemModal() {
                             className={`${CONTROL} min-w-36`} />
                     </div>
                     </div>
-                    <label className = "flex items-center gap-2 pb-2">                         <input 
+                    <label className = "flex items-center gap-2 pb-2">           
+                     <input 
                         id = "item-completed-input" 
                         type = "checkbox"
                         checked={values.completed} 
                         onChange = {(event) => setField('completed', event.target.checked)} />
-                     <label className = {FIELD_LABEL}>Completed</label>
+                     <span className = {FIELD_LABEL}>Completed</span>
 
                     </label>
                 </div>
@@ -204,11 +205,7 @@ export default function ItemModal() {
                     </ModalButton>
                     <ModalButton id="item-ok-button" variant="primary"
                                  onClick={() => commit('close')}>
-                                 if ({itemModal.mode === ItemModalModes.CREATE}) { 
-                                    "Add" // because create mode uses Add instead of Ok 
-                                 } else { 
-                                    "OK"
-                                 }
+                                 {ItemModalModes.CREATE === itemModal.mode ? "Add" : "OK"}
                     </ModalButton>
                 </div>
             </ModalFooter>
