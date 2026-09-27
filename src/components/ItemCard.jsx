@@ -14,14 +14,27 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
         onOpen();
     }
 
+    let priorityColoring = "border-l-priority-low"; 
+    if(item.priority === "High") { 
+        priorityColoring = "border-l-priority-high"; 
+    } else if (item.priority === "Medium") { 
+        priorityColoring = "border-l-priority-Medium"
+    } else { 
+        priorityColoring = "border-l-priority-low"
+    }
+
      return (
             <li
-                className="item-card item-grid group mt-2.5  cursor-pointer items-center gap-3
-                           rounded-card border-l-[0.3125rem] border-l-sbu-red bg-sbu-white
+                className={`item-card item-grid group mt-2.5  cursor-pointer items-center gap-3
+                           rounded-card border-l-[0.3125rem] ${priorityColoring} bg-sbu-white
                            px-[0.875rem] py-3.5 shadow-card transition-[box-shadow,transform]
-                           duration-150 first:mt-0 hover:-translate-y-px hover:shadow-card-hover
+                           durationf-150 first:mt-0 hover:-translate-y-px hover:shadow-card-hover
                            focus-visible:outline-[0.1875rem] focus-visible:outline-offset-2
-                           focus-visible:outline-sbu-red"
+                           focus-visible:outline-sbu-red
+                           
+                           ${item.priority==='Low'?  'border-l-priority-low' : item.priority === "Medium" ? 'border-l-priority-medium' : item.priority === "High" ? 'border-l-priority-high' : 'border-l-priority-low'}
+                        `}
+                        
                 data-index={index} // holds item's position in list, which the drag and drop code in ListView must read 
                 draggable={true} 
                 role="button"
@@ -38,7 +51,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                     <span className="area-description item-description truncate text-[1.125rem] font-bold">
                         {item.description}
                     </span>
-                    <span className={`area-priority item-priority text-center ${item.priority.toLowerCase()}`}>
+                    <span className="area-priority item-priority text-center">
                         {item.priority}
                     </span>
                     <span className="area-completed item-completed text-center">
