@@ -23,6 +23,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                            focus-visible:outline-[0.1875rem] focus-visible:outline-offset-2
                            focus-visible:outline-sbu-red"
                 data-index={index} // holds item's position in list, which the drag and drop code in ListView must read 
+                draggable={true} 
                 role="button"
                 tabIndex={0}
                 aria-label={`Edit the item named ${item.description}`} // Item card has to carry the following: an accessible name (an aria-label) of Edit the item followed by its description
