@@ -41,9 +41,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                            durationf-150 first:mt-0 hover:-translate-y-px hover:shadow-card-hover
                            focus-visible:outline-[0.1875rem] focus-visible:outline-offset-2
                            focus-visible:outline-sbu-red
-                           
-                           ${item.priority==='Low'?  'border-l-priority-low' : item.priority === "Medium" ? 'border-l-priority-medium' : item.priority === "High" ? 'border-l-priority-high' : 'border-l-priority-low'}
-                        `}
+                         `}
 
                 data-index={index} // holds item's position in list, which the drag and drop code in ListView must read 
                 draggable={true} 
