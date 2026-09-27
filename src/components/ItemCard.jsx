@@ -32,24 +32,25 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                 onDragEnd = {onDragEnd}
                 onKeyDown={handleKeyDown}>
     
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="item-description truncate text-[1 rem] font-bold">
+                    <span className="drag-handle" aria-hidden="true"> 
+                        ⠿
+                    </span>
+                    <span className="area-description item-description truncate text-[1.125rem] font-bold">
                         {item.description}
                     </span>
-                    <span className="item-priority">
+                    <span className="area-priority item-priority">
                         {item.priority}
                     </span>
-                    <span className="item-completed">
+                    <span className="area-completed item-completed text-center">
                         {item.completed ? '✔' : ""}
                     </span>
-                    <span className="item-targetDate">
+                    <span className="area-target item-targetDate text-center">
                         {DateUtil.format(item.targetDate)}
                     </span>
-                     <span className="item-dateEntered">
+                     <span className="area-entered item-dateEntere text-center">
                         {DateUtil.format(item.dateEntered)}
                     </span>
-                </div>
-    
+                <div className="flex min-w-0 flex-1 flex-row">
                 <div className="flex gap-1">
                     <IconButton
                         action="duplicate-item"
@@ -64,6 +65,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                         danger
                         onClick={onDelete} />
                 </div>
+                </div> 
             </li>
         );
     }
