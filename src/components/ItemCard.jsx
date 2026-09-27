@@ -36,7 +36,9 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
      return (
             <li
                 className={`item-card item-grid group mt-2.5  cursor-pointer items-center gap-3
-                           rounded-card border-l-[0.3125rem] ${priorityColoring} bg-sbu-white
+                           rounded-card border-l-[0.3125rem] 
+                           ${priorityColoring} 
+                           ${item.completed ? 'bg-grey-300 opacity-50' : 'bg-sbu-white'} 
                            px-[0.875rem] py-3.5 shadow-card transition-[box-shadow,transform]
                            durationf-150 first:mt-0 hover:-translate-y-px hover:shadow-card-hover
                            focus-visible:outline-[0.1875rem] focus-visible:outline-offset-2
@@ -56,7 +58,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                     <span className="drag-handle" aria-hidden="true"> 
                         ⠿
                     </span>
-                    <span className="area-description item-description truncate text-[1.125rem] font-bold">
+                    <span className={`area-description item-description truncate text-[1.125rem] font-bold ${item.completed ? 'line-through' : ""}`}>
                         {item.description}
                     </span>
                     <span className={`area-priority item-priority ${priorityPill} rounded-full text-white font-bold text-center`}>
