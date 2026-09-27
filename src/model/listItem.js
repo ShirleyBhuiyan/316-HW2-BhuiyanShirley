@@ -58,7 +58,7 @@ export function itemFromJSON(json) {
         description: String(json.description ?? ''),
         dateEntered: DateUtil.clean(json.dateEntered) ?? DateUtil.today(),
         targetDate: DateUtil.clean(json.targetDate) ?? null, 
-        completed: json.completed ?? false, 
-        priority: json.proproty === "High" || json.prioroity === "Medium" || json.priroity === 'Low' ? json.priority : "Low"
+        completed: json.completed === true, // defaults to false for invalid input, because the invalid input wouldn't be exactly true 
+        priority: json.priority === "High" || json.prioroity === "Medium" || json.priroity === 'Low' ? json.priority : "Low"
     };
 }
