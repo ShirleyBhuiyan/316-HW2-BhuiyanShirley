@@ -103,7 +103,7 @@ export function useListEditor() {
     function renameList(requestedName) {
         const newName = normalizeListName(requestedName);
         if (newName === list.name) return;
-        addTransaction(new RenameList_Transaction(operations, list.name, requestedName)); 
+        addTransaction(new RenameList_Transaction(operations, list.name, newName)); 
     }
 
     return {
