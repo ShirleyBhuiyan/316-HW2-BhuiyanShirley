@@ -8,7 +8,7 @@
 import { useCurrentList } from '../context/CurrentListContext.jsx';
 import { useLists } from '../context/ListsContext.jsx';
 import { useModals } from '../context/ModalContext.jsx';
-import { cloneItem, itemValues, valuesAreEqual } from '../model/listItem.js';
+import { cloneItem, createListItem, itemValues, valuesAreEqual } from '../model/listItem.js';
 import { normalizeListName } from '../model/wolfieList.js';
 import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transaction.js';
 import { EditItem_Transaction } from '../transactions/EditItem_Transaction.js';
@@ -36,16 +36,15 @@ export function useListEditor() {
 
      function requestAddItem(index) { 
         openItemModal({
-            mode: ItemModalModes.EDIT,
+            mode: ItemModalModes.CREATE,
             index,
             itemCount: list.items.length,
             values: itemValues(list.items[index])
         });
-        addTransaction(new AddItem_Transaction(operations, index, ))
     }
 
     /**
-     * OK or Next in the item modal. Records the edit, or does nothing if
+     * OK or Next or in the item modal. Records the edit, or does nothing if
      * nothing changed.
      *
      * @param {Object} request { mode, index, values, then } where then is
@@ -63,6 +62,12 @@ export function useListEditor() {
             addTransaction(new EditItem_Transaction(operations, index, oldValues, values));
         }
 
+        if (mode === ItemModalModes.CREATE) {
+            let newItem = createListItem(values); // new item after user presses add 
+            addTransaction(new EditItem_Transaction(operations, list.items.length, newItem));
+        }
+
+        // moves to next or prev item 
         if (then === 'next') {
             requestEditItem(index + 1);
         } else if (then === 'previous') {
@@ -103,6 +108,7 @@ export function useListEditor() {
         closeList,
         requestEditItem,
         requestDeleteItem, // so ListView can call it 
+        requestAddItem, 
         commitItemModal,
         duplicateItem,
         moveItem,
