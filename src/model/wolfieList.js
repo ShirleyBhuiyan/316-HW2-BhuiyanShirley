@@ -75,9 +75,26 @@ export function withName(list, name) {
 Makes a copy of a list with its items, but has a new name and new id so its unique 
 */
 export function cloneList(list, name) {
-    //copy items 
+    // this is where we store copied items 
+    let copiedItems = [];
+
+    //copy items
     //items should have new id
+    for (let i = 0; i < list.items.length; i++) { 
+        let copyitem = { 
+            ...list.items[i], // spread operator copies all the properties from this item into the new copied item object
+            id: IdGenerator.next('item')
+        }; 
+        copiedItems.push(copyItem); 
+    }
+
     // then return the copied items as part of new, copied list 
+    // from createWolfieList  s
+    return { 
+        id: IdGenerator.next('list'),
+        name: name, 
+        items: copiedItems
+    };
 }
 
 /**
