@@ -22,7 +22,9 @@ export const ItemModalModes = {
 };
 
 export function useListEditor() {
-    const { list, operations, addTransaction, undo, redo, canUndo, canRedo } = useCurrentList();
+    const { list, operations, addTransaction, undo, redo, canUndo, canRedo
+
+     } = useCurrentList();
     const { closeList } = useLists();
     const { openItemModal, closeItemModal, inform } = useModals();
 
@@ -66,7 +68,7 @@ export function useListEditor() {
 
         if (mode === ItemModalModes.CREATE) { // check if user is adding a new item 
             let newItem = createListItem(values); // creates new item the user wants 
-            addTransaction(new EditItem_Transaction(operations, list.items.length, newItem));
+            addTransaction(new AddItem_Transaction(operations, list.items.length, newItem));
         }
 
         // moves to next or prev item 
