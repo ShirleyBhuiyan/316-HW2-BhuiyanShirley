@@ -26,7 +26,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
     let priorityPill = "bg-priority-low";
      if(item.priority === "High") { 
         priorityPill = "bg-priority-high"; 
-    } else if (item.priority === "medium") { 
+    } else if (item.priority === "Medium") { 
         priorityPill = "bg-priority-medium"
     } else { 
         priorityPill = "bg-priority-low"
