@@ -105,12 +105,26 @@ export function ListsProvider({ children }) {
     }
 
     function duplicateList(listId) { 
-        // need to know where original list is 
-        // make a copy of that list 
+        // find where original list index is 
+        let originalIndex; 
+        for (let i = 0; i < lists.length; i++) { 
+            if (lists[i].id === listId) { 
+                originalIndex = i;
+                break; 
+            }
+        }
+
+        // save the list to be copied 
+        originalList = lists[originalIndex]; 
+
+        // copy origina list 
+        let copiedList = cloneList(originalList, newName) 
         // put it right under that list it copied from --> index + 1 
         // give copy a new listId 
         // change name to have copy at the end 
         // no new transaction because we aren't adding to transaction stack because it should not be undoable 
+
+
     }
 
     /**
