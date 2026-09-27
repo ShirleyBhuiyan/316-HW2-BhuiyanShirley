@@ -58,6 +58,7 @@ export function itemFromJSON(json) {
         description: String(json.description ?? ''),
         dateEntered: DateUtil.clean(json.dateEntered) ?? DateUtil.today(),
         targetDate: DateUtil.clean(json.targetDate) ?? null, 
-        completed: json.completed ?? false 
+        completed: json.completed ?? false, 
+        priority: json.proproty === "High" || json.prioroity === "Medium" || json.priroity === 'Low' ? json.priority : "Low"
     };
 }
