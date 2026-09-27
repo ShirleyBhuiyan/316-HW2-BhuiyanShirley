@@ -92,7 +92,7 @@ export default function HomeView() {
                                 index={index}
                                 onOpen={() => openList(list.id)}
                                 onDelete={() => handleDeleteList(list)} 
-                                onDuplicate={() => duplicateList(list)} />
+                                onDuplicate={() => duplicateList(list.id)} />
 
                         ))}
                     </ul>

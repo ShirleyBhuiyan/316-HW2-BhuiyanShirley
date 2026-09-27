@@ -95,7 +95,7 @@ export function ListsProvider({ children }) {
     function createList() {
         const created = createWolfieList({ name: buildUnusedName(lists, DEFAULT_LIST_NAME) });
         setLists([...lists, created]);
-        setLxistNeedingNameFocus(created.id);
+        setListNeedingNameFocus(created.id);
         return created;
     }
 
@@ -119,16 +119,16 @@ export function ListsProvider({ children }) {
         }
 
         // save the list to be copied 
-        originalList = lists[originalIndex]; 
+        let originalList = lists[originalIndex]; 
 
         // change name to have copy at the end 
-        let newName = buildUnusedName(lists, '$(originalList.name} (Copy)'); 
+        let newName = buildUnusedName(lists, `${originalList.name} (Copy)`); 
 
         // copy original list 
-        let copiedList = cloneList(originalList, newName) 
+        let copiedList = cloneList(originalList, newName); 
 
         // put it right under that list it copied from --> index + 1 
-        setLists(lists.toSpliced(originaIndex + 1, 0, copiedList)) // 
+        setLists(lists.toSpliced(originalIndex + 1, 0, copiedList)) // 
     }
 
     /**

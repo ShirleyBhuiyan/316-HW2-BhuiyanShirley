@@ -81,7 +81,7 @@ export function cloneList(list, name) {
     //copy items
     //items should have new id
     for (let i = 0; i < list.items.length; i++) { 
-        let copyitem = { 
+        let copyItem = { 
             ...list.items[i], // spread operator copies all the properties from this item into the new copied item object
             id: IdGenerator.next('item')
         }; 
