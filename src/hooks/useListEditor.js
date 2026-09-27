@@ -26,7 +26,7 @@ export const ItemModalModes = {
 export function useListEditor() {
     const { list, operations, addTransaction, undo, redo, canUndo, canRedo} = useCurrentList();
     const { closeList } = useLists();
-    const { openItemModal, closeItemModal, inform } = useModals();
+    const { openItemModal, closeItemModal, inform, askConfirm } = useModals();
 
     function requestEditItem(index) {
         openItemModal({
@@ -85,9 +85,18 @@ export function useListEditor() {
         }
     }
 
-     // creates delete transaction for undo/redo history for an item at specific index of list 
+    /**
+     * Deleting an item in list is undoable — the transaction stack covers edits
+     * made inside a list — guarded by the warning modal first 
+     * - creates new transaction for undo/redo 
+     */ 
     function requestDeleteItem(index) { 
-        addTransaction(new DeleteItem_Transaction(operations, index, list.items[index]));
+        askConfirm({
+            title: 'Delete This Item?',
+            message: `The item "${list.items[index].description}" and everything in it will be permanently deleted. You can undo this action.`,
+            acceptLabel: 'Delete Item',
+            onAccept: () =>  (addTransaction(new DeleteItem_Transaction(operations, index, list.items[index]))) 
+        });
     }
 
     /** the copy is made here, once, so every redo puts back the same copy */

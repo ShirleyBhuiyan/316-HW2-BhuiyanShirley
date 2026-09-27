@@ -12,23 +12,23 @@ import { jsTPS_Transaction } from '../lib/jsTPS.js';
 export class DeleteItem_Transaction extends jsTPS_Transaction {
     #operations;
     #index;
-    #copy;
+    #deleteItem;
 
     /**
      * @param {Object} operations the list operations handed out by CurrentListContext
-     * @param {number} index which item was duplicated
-     * @param {Object} copy the deleted item to insert, already made
+     * @param {number} index the position of item that is going to be deleted 
+     * @param {Object} deleteItem the item to be deleted 
      */
-    constructor(operations, index, copy) {
+    constructor(operations, index, deleteItem) {
         super();
         this.#operations = operations;
         this.#index = index;
-        this.#copy = copy;
+        this.#deleteItem = deleteItem;
     }
 
     //undoes deletion by putting the deleted item into original position in list 
     undoTransaction() {
-        this.#operations.addItem(this.#copy, this.#index);
+        this.#operations.addItem(this.#deleteItem, this.#index);
     }
 
     // does the actual deletion when transaction is ran 

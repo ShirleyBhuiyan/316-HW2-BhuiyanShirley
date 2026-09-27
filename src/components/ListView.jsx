@@ -28,12 +28,10 @@ import { useListEditor } from '../hooks/useListEditor.js';
 import { useUndoRedoShortcuts } from '../hooks/useUndoRedoShortcuts.js';
 import { useLists } from '../context/ListsContext.jsx';
 import ItemCard from "./ItemCard.jsx"; 
-import { useModals } from '../context/ModalContext.jsx';
 import Fab from './Fab.jsx';
 
 export default function ListView() {
     const { list, canUndo, canRedo, undo, redo, closeList, moveItem, renameList, requestEditItem, duplicateItem, requestDeleteItem, requestAddItem} = useListEditor();
-    const { askConfirm } = useModals();
     const { listNeedingNameFocus, clearNameFocusRequest } = useLists();
 
     useUndoRedoShortcuts(undo, redo);
@@ -191,18 +189,6 @@ export default function ListView() {
         setDropIndicator({ index: -1, edge: null });
     }
 
-     /**
-     * Deleting an item in list is undoable — the transaction stack covers edits
-     * made inside a list — guarded by the warning modal first 
-     */
-    function handleDeleteItem(index) {
-        askConfirm({
-            title: 'Delete This Item?',
-            message: `The item "${list.items[index].description}" and everything in it will be permanently deleted. You can undo this action.`,
-            acceptLabel: 'Delete Item',
-            onAccept: () => requestDeleteItem(index)
-        });
-    }
     return (
         <section className="flex min-h-0 flex-1 flex-col" aria-label="List editor">
             <div className="flex items-center gap-3 bg-sbu-red px-4 py-2.5 text-sbu-white shadow-bar">
@@ -327,7 +313,7 @@ export default function ListView() {
                             item={item}
                             index={index}
                             onOpen={() => requestEditItem(index)}
-                            onDelete={() => handleDeleteItem(index)}
+                            onDelete={() => requestDeleteItem(index)}
                             onDuplicate={() => duplicateItem(index)} 
                             onDragStart = {(event) => handleDragStart(index,event)} // handleDragStart runs once ItemCard calls onDragStart 
                             onDragEnd={endDrag} />
