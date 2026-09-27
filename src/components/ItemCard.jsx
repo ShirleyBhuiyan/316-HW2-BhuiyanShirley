@@ -23,11 +23,11 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
         priorityColoring = "border-l-priority-low"
     }
 
-    let priorityPill = "bg-priority-low text white font-bold";
+    let priorityPill = "bg-priority-low";
      if(item.priority === "High") { 
         priorityPill = "bg-priority-high"; 
     } else if (item.priority === "medium") { 
-        priorityPill = "bg-priority-Medium"
+        priorityPill = "bg-priority-medium"
     } else { 
         priorityPill = "bg-priority-low"
     }
@@ -59,7 +59,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                     <span className="area-description item-description truncate text-[1.125rem] font-bold">
                         {item.description}
                     </span>
-                    <span className={`area-priority item-priority ${priorityPill} text-center`}>
+                    <span className={`area-priority item-priority ${priorityPill} rounded-full text-white font-bold text-center`}>
                         {item.priority}
                     </span>
                     <span className="area-completed item-completed text-center">
