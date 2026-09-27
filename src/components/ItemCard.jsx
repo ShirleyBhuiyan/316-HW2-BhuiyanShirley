@@ -18,10 +18,20 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
     if(item.priority === "High") { 
         priorityColoring = "border-l-priority-high"; 
     } else if (item.priority === "Medium") { 
-        priorityColoring = "border-l-priority-Medium"
+        priorityColoring = "border-l-priority-medium"
     } else { 
         priorityColoring = "border-l-priority-low"
     }
+
+    let priorityPill = "bg-priority-low text white font-bold";
+     if(item.priority === "High") { 
+        priorityPill = "bg-priority-high"; 
+    } else if (item.priority === "medium") { 
+        priorityPill = "bg-priority-Medium"
+    } else { 
+        priorityPill = "bg-priority-low"
+    }
+
 
      return (
             <li
@@ -34,7 +44,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                            
                            ${item.priority==='Low'?  'border-l-priority-low' : item.priority === "Medium" ? 'border-l-priority-medium' : item.priority === "High" ? 'border-l-priority-high' : 'border-l-priority-low'}
                         `}
-                        
+
                 data-index={index} // holds item's position in list, which the drag and drop code in ListView must read 
                 draggable={true} 
                 role="button"
@@ -51,7 +61,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                     <span className="area-description item-description truncate text-[1.125rem] font-bold">
                         {item.description}
                     </span>
-                    <span className="area-priority item-priority text-center">
+                    <span className={`area-priority item-priority ${priorityPill} text-center`}>
                         {item.priority}
                     </span>
                     <span className="area-completed item-completed text-center">
