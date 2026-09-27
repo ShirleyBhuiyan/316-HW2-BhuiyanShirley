@@ -92,7 +92,7 @@ export function cloneList(list, name) {
     // from createWolfieList  s
     return { 
         id: IdGenerator.next('list'),
-        name: name, 
+        name: normalizeListName(name), 
         items: copiedItems
     };
 }
