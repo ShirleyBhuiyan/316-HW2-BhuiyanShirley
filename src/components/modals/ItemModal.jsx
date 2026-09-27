@@ -34,7 +34,7 @@
  */
 import { useRef, useState } from 'react';
 import { ModalNames, useModals } from '../../context/ModalContext.jsx';
-import { useListEditor } from '../../hooks/useListEditor.js';
+import { useListEditor, ItemModalModes} from '../../hooks/useListEditor.js';
 import { DateUtil } from '../../common/DateUtil.js';
 import Modal, { ModalButton, ModalFooter, ModalHeading } from './Modal.jsx';
 
@@ -86,11 +86,13 @@ export default function ItemModal() {
         commit('close');
     }
 
-    // Next is meaningless on the last item
-    const canGoNext = itemModal.index < itemModal.itemCount - 1;
-   
-    // Previous is meaningless on the first item
-    const canGoPrev = itemModal.index > 0;
+    if (itemModal.mode !== ItemModalModes.CREATE){ 
+        // Next is meaningless on the last item
+        const canGoNext = itemModal.index < itemModal.itemCount - 1;
+
+        // Previous is meaningless on the first item
+         const canGoPrev = itemModal.index > 0;
+    }
 
     return (
         <Modal
@@ -127,7 +129,7 @@ export default function ItemModal() {
                 </div>
                 <div className={FIELD_ROW}> 
 
-                <div className={FIELD}>
+                    <div className={FIELD}>
                         <label className={FIELD_LABEL} htmlFor="item-date-entered-input">Date Entered</label>
                         <input
                             id="item-date-entered-input"
