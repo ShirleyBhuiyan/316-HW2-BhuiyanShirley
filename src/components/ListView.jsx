@@ -198,7 +198,7 @@ export default function ListView() {
     function handleDeleteItem(index) {
         askConfirm({
             title: 'Delete This Item?',
-            message: `The item "${list.items[index].description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
+            message: `The item "${list.items[index].description}" and everything in it will be permanently deleted. You can undo this action.`,
             acceptLabel: 'Delete Item',
             onAccept: () => requestDeleteItem(index)
         });
