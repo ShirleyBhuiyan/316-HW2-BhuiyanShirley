@@ -22,9 +22,7 @@ export const ItemModalModes = {
 };
 
 export function useListEditor() {
-    const { list, operations, addTransaction, undo, redo, canUndo, canRedo
-
-     } = useCurrentList();
+    const { list, operations, addTransaction, undo, redo, canUndo, canRedo} = useCurrentList();
     const { closeList } = useLists();
     const { openItemModal, closeItemModal, inform } = useModals();
 
@@ -38,12 +36,12 @@ export function useListEditor() {
     }
 
     // this just opens modal for creating an item 
-     function requestAddItem(index) { 
+     function requestAddItem() { 
         openItemModal({
             mode: ItemModalModes.CREATE,
-            index,
+            index:list.items.length,
             itemCount: list.items.length,
-            values: itemValues(list.items[index])
+            values: createListItem() 
         });
     }
 
