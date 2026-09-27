@@ -52,21 +52,25 @@ export function useListEditor() {
      * @param {Object} request { mode, index, values, then } where then is
      * 'close' or 'next'
      */
-    function commitItemModal({ index, values, then = 'close' }) {
+    function commitItemModal({ mode, index, values, then = 'close' }) {
         // the alert opens on top of the item modal, so what was typed is kept
         if (values.description === '') {
             inform({ title: 'A Description Is Required', message: 'Every item needs a description.' });
             return;
         }
 
+         if (mode === ItemModalModes.CREATE) { // check if user is adding a new item 
+           
+            let newItem = createListItem(values); // creates new item the user wants 
+            addTransaction(new AddItem_Transaction(operations, list.items.length, newItem));
+            
+            closeItemModal(); 
+            return; 
+        }
+
         const oldValues = itemValues(list.items[index]);
         if (!valuesAreEqual(oldValues, values)) {
             addTransaction(new EditItem_Transaction(operations, index, oldValues, values));
-        }
-
-        if (mode === ItemModalModes.CREATE) { // check if user is adding a new item 
-            let newItem = createListItem(values); // creates new item the user wants 
-            addTransaction(new AddItem_Transaction(operations, list.items.length, newItem));
         }
 
         // moves to next or prev item 
