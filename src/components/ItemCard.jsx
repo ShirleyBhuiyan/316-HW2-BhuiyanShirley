@@ -26,7 +26,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                 draggable={true} 
                 role="button"
                 tabIndex={0}
-                aria-label={`Edit the item named ${item.description}`} // Item card has to carry the following: an accessible name (an aria-label) of Edit the item followed by its description
+                aria-label={`Edit the item ${item.description}`} // Item card has to carry the following: an accessible name (an aria-label) of Edit the item followed by its description
                 onClick={onOpen}
                 onDragStart = {onDragStart}
                 onDragEnd = {onDragEnd}

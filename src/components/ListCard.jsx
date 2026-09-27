@@ -65,7 +65,7 @@ export default function ListCard({ list, index, onOpen, onDelete, onDuplicate })
             <div className="flex gap-1">
                 <IconButton
                     action="duplicate-list"
-                    label={`Duplicate the list ${list.name}`}
+                    label={`Duplicate the list named ${list.name}`}
                     glyph={DUPLICATE_GLYPH}
                     danger
                     onClick={onDuplicate} />
