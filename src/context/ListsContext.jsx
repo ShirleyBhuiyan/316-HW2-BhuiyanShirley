@@ -104,6 +104,10 @@ export function ListsProvider({ children }) {
         if (currentListId === listId) setCurrentListId(null);
     }
 
+    /* duplicates list and its items 
+        no new transaction because we aren't adding to transaction stack 
+            because it should not be undoable 
+    */
     function duplicateList(listId) { 
         // find where original list index is 
         let originalIndex; 
@@ -117,14 +121,14 @@ export function ListsProvider({ children }) {
         // save the list to be copied 
         originalList = lists[originalIndex]; 
 
-        // copy origina list 
-        let copiedList = cloneList(originalList, newName) 
-        // put it right under that list it copied from --> index + 1 
-        // give copy a new listId 
         // change name to have copy at the end 
-        // no new transaction because we aren't adding to transaction stack because it should not be undoable 
+        let newName = buildUnusedName(lists, '$(originalList.name} (Copy)'); 
 
+        // copy original list 
+        let copiedList = cloneList(originalList, newName) 
 
+        // put it right under that list it copied from --> index + 1 
+        setLists(lists.toSpliced(originaIndex + 1, 0, copiedList)) // 
     }
 
     /**
