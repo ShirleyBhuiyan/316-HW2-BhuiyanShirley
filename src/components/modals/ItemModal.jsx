@@ -86,12 +86,15 @@ export default function ItemModal() {
         commit('close');
     }
 
+    let canGoNext; 
+    let canGoPrev; 
+    
     if (itemModal.mode !== ItemModalModes.CREATE){ 
         // Next is meaningless on the last item
-        const canGoNext = itemModal.index < itemModal.itemCount - 1;
+        canGoNext = itemModal.index < itemModal.itemCount - 1;
 
         // Previous is meaningless on the first item
-         const canGoPrev = itemModal.index > 0;
+        canGoPrev = itemModal.index > 0;
     }
 
     return (
