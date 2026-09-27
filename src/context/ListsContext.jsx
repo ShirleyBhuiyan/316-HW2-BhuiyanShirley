@@ -8,7 +8,7 @@
  */
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { DataStorageManager } from '../data/DataStorageManager.js';
-import { buildUnusedName, createWolfieList, DEFAULT_LIST_NAME } from '../model/wolfieList.js';
+import { buildUnusedName, createWolfieList, DEFAULT_LIST_NAME, cloneList } from '../model/wolfieList.js';
 import { useModals } from './ModalContext.jsx';
 
 const ListsContext = createContext(null);
@@ -95,7 +95,7 @@ export function ListsProvider({ children }) {
     function createList() {
         const created = createWolfieList({ name: buildUnusedName(lists, DEFAULT_LIST_NAME) });
         setLists([...lists, created]);
-        setListNeedingNameFocus(created.id);
+        setLxistNeedingNameFocus(created.id);
         return created;
     }
 
