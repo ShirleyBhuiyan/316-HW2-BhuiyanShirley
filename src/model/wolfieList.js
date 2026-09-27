@@ -71,6 +71,15 @@ export function withName(list, name) {
     return { ...list, name };
 }
 
+/* 
+Makes a copy of a list with its items, but has a new name and new id so its unique 
+*/
+export function cloneList(list, name) {
+    //copy items 
+    //items should have new id
+    // then return the copied items as part of new, copied list 
+}
+
 /**
  * @return {string} desiredName if no list has it, otherwise the first of
  * "desiredName 2", "desiredName 3" and so on that is free
