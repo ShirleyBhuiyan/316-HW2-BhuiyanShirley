@@ -97,8 +97,6 @@ export function useListEditor() {
 
     function moveItem(fromIndex, toIndex) {
         if (fromIndex === toIndex) return;
-        operations.moveItem(fromIndex, toIndex);
-
         addTransaction(new MoveItem_Transaction(operations, fromIndex, toIndex)); // add onto transac stack
     }
 
