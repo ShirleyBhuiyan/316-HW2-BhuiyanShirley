@@ -8,7 +8,6 @@ You are given a partly built application. Your job is to finish it. You have the
 HW1 solution as well, and you are welcome to look at anything in it.
 
 ---
-
 ## Running it
 
 ```
