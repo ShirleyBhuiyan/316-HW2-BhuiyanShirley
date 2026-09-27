@@ -20,6 +20,7 @@ export function createListItem(values = {}) {
         id: IdGenerator.next('item'),
         description: '',
         dateEntered: DateUtil.today(),
+        ...values, // 
         targetDate: values.targetDate ?? null, // null if there is no target date 
         completed: values.completed ?? false,  // false if item is not completed (not true)
         priority: values.priority === "Low" || values.priority === "Medium" || values.priority === "High" ? values.priority : "Low" // priority becomes low if the other values dont match 
