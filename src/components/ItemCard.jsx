@@ -64,8 +64,8 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                     <span className={`area-priority item-priority ${priorityPill} rounded-full text-white font-bold text-center`}>
                         {item.priority}
                     </span>
-                    <span className="area-completed item-completed text-center">
-                        {item.completed ? '✔' : ""}
+                    <span className="area-completed item-completed text-center text-completed-mark">
+                        {item.completed ? '✓' : ""}
                     </span>
                     <span className="area-target item-targetDate text-center">
                         {DateUtil.format(item.targetDate)}
