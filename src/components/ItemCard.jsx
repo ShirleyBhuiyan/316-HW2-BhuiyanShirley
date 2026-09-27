@@ -16,7 +16,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
 
      return (
             <li
-                className="item-card group mt-2.5 flex cursor-pointer items-center gap-3
+                className="item-card item-grid group mt-2.5  cursor-pointer items-center gap-3
                            rounded-card border-l-[0.3125rem] border-l-sbu-red bg-sbu-white
                            px-[0.875rem] py-3.5 shadow-card transition-[box-shadow,transform]
                            duration-150 first:mt-0 hover:-translate-y-px hover:shadow-card-hover
@@ -38,7 +38,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                     <span className="area-description item-description truncate text-[1.125rem] font-bold">
                         {item.description}
                     </span>
-                    <span className="area-priority item-priority">
+                    <span className={`area-priority item-priority text-center ${item.priority.toLowerCase()}`}>
                         {item.priority}
                     </span>
                     <span className="area-completed item-completed text-center">
@@ -47,7 +47,7 @@ export default function ItemCard({ item, index, onOpen, onDelete, onDuplicate, o
                     <span className="area-target item-targetDate text-center">
                         {DateUtil.format(item.targetDate)}
                     </span>
-                     <span className="area-entered item-dateEntere text-center">
+                     <span className="area-entered item-date-entered text-center">
                         {DateUtil.format(item.dateEntered)}
                     </span>
                 <div className="flex min-w-0 flex-1 flex-row">
