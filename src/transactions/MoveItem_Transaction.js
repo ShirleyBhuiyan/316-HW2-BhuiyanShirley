@@ -12,30 +12,30 @@ import { jsTPS_Transaction } from '../lib/jsTPS.js';
 
 export class MoveItem_Transaction extends jsTPS_Transaction {
     #operations;
-    #index;
-    #copy;
+    #fromIndex;
+    #toIndex;
 
     /**
      * @param {Object} operations the list operations handed out by CurrentListContext
      * @param {number} index which item was duplicated
      * @param {Object} copy the copy to insert, already made
      */
-    constructor(operations, index, copy) {
+    constructor(operations, fromIndex, toIndex) {
         super();
         this.#operations = operations;
-        this.#index = index;
-        this.#copy = copy;
+        this.#fromIndex = fromIndex; // where item originally was located 
+        this.#toIndex = toIndex; // where the user wants to place the item// new item positon 
     }
 
     doTransaction() {
-        this.#operations.addItem(this.#copy, this.#index + 1);
+        this.#operations.moveItem(this.#fromIndex, this.#toIndex);
     }
 
     undoTransaction() {
-        this.#operations.removeItemAt(this.#index + 1);
+        this.#operations.moveItem(this.#toIndex, this.#fromIndex); // bring it back to its original spot 
     }
 
     toString() {
-        return `MoveItem_Transaction(index ${this.#index})`;
+        return `MoveItem_Transaction(from ${this.#fromIndex} to ${this.#toIndex})`;
     }
 }
