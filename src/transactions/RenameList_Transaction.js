@@ -32,7 +32,7 @@ export class RenameList_Transaction extends jsTPS_Transaction {
     }
 
     undoTransaction() {
-        this.#operations.removeItemAt(this.#originalName);
+        this.#operations.setName(this.#originalName);
     }
 
     toString() {
