@@ -104,6 +104,15 @@ export function ListsProvider({ children }) {
         if (currentListId === listId) setCurrentListId(null);
     }
 
+    function duplicateList(listId) { 
+        // need to know where original list is 
+        // make a copy of that list 
+        // put it right under that list it copied from --> index + 1 
+        // give copy a new listId 
+        // change name to have copy at the end 
+        // no new transaction because we aren't adding to transaction stack because it should not be undoable 
+    }
+
     /**
      * The one way to change a list's contents. updater is given the list and
      * returns its new version. It uses the functional form of setLists, so it
@@ -124,6 +133,7 @@ export function ListsProvider({ children }) {
         closeList: () => setCurrentListId(null),
         createList,
         deleteList,
+        duplicateList,  
         updateList,
         clearNameFocusRequest: () => setListNeedingNameFocus(null)
     };
